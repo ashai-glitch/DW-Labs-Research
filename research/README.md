@@ -9,7 +9,7 @@ This directory contains the research architecture, domain specifications, genera
 - [Visualizations](visualizations/README.md) — seeded generative studies and visual artifacts.
 - [Evidence](evidence/README.md) — provenance and validation records.
 
-## Interactive generator
+## Five-dimensional physics research\n\n- [DW-5D-MLTG-001: Mass–Light–Time–Gravity pilot](physics/5d/DW-5D-MLTG-001-protocol.md) — proposed five-dimensional metric, null-geodesic research plan, numerical controls, and visualization requirements.\n\n## Interactive generator
 
 The [DW Labs Generative Research Studio](../index.html) is a browser-based, deterministic seeded visualization prototype. It supports six domain-inspired visual modes, parameter controls, PNG export, and JSON provenance-record export.
 
