@@ -79,6 +79,7 @@ function renderMicro(rand,n,scale,mode){
  if(mode==='biofilm'){for(let k=0;k<10;k++){ctx.beginPath();ctx.ellipse(cx,cy,90+k*34,45+k*19,.2,0,Math.PI*2);ctx.strokeStyle='rgba(124,202,191,.24)';ctx.stroke()}}
 }
 function render(){
+ visualFeatures=null;
  const d=$('domain').value,seed=$('seed').value.trim()||'0',rand=rng(hash(seed)),n=+$('complexity').value,scale=+$('scale').value,mode=$('mode').value;
  background();
  if(d==='math')renderMath(rand,n,scale,mode);else if(d==='biology')renderBiology(rand,n,scale,mode);else renderMicro(rand,n,scale,mode);
