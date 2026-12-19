@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>DW Labs — Generative Research Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121f32;--panel2:#182a42;--ink:#edf4fb;--muted:#a8bbcf;--line:#304761;--accent:#8fd0dc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3650 0,var(--bg) 55%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:28px clamp(18px,4vw,56px) 18px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:.16em;font-weight:700}h1{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.1;margin:.4rem 0}.intro{max-width:850px;color:var(--muted);margin:0}
+main{max-width:1500px;margin:auto;padding:24px clamp(14px,3vw,40px) 50px}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}.panel{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}.panel h2{font-size:1.05rem;margin:0 0 14px}.field{margin:0 0 15px}label{display:block;font-weight:650;margin-bottom:6px}input,select{width:100%;background:#091422;color:var(--ink);border:1px solid #45617e;border-radius:9px;padding:10px;font:inherit}input[type=range]{padding:0;accent-color:var(--accent)}.hint{color:var(--muted);font-size:.82rem;margin-top:4px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}button{border:1px solid #55738f;border-radius:9px;background:#203a55;color:var(--ink);padding:10px 12px;font:650 .9rem inherit;cursor:pointer}button.primary{background:#276174;border-color:#72bdca}button:hover{filter:brightness(1.15)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.stage{min-width:0}.canvas-wrap{background:#070d17;border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:16/10}.canvas-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;padding:10px 2px}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.meta div{background:#0c1726;border:1px solid var(--line);border-radius:10px;padding:10px}.meta strong{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.meta span{overflow-wrap:anywhere}.notice{margin-top:16px;border-left:3px solid #d0ad68;padding:10px 13px;background:#201d18;color:#e9ddc6;border-radius:0 9px 9px 0;font-size:.88rem}.footer{color:var(--muted);font-size:.82rem;margin-top:22px}.links a{color:var(--accent)}@media(max-width:850px){.layout{grid-template-columns:1fr}.controls{order:2}.stage{order:1}.meta{grid-template-columns:1fr 1fr}}@media(max-width:460px){.meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">DW LABS · ASH · GENERATIVE RESEARCH</div><h1>Generative Research Studio</h1><p class="intro">A seeded visual exploration engine connecting six research domains through one reproducible rendering interface. Change the domain or seed, generate a field study, and export the image with its parameter record.</p></header>
+<main><div class="layout">
+<aside class="panel controls" aria-label="Generator controls">
+<h2>Study parameters</h2>
+<div class="field"><label for="domain">Research domain</label><select id="domain">
+<option value="biology">Biology · morphogenesis</option><option value="microbiology">Microbiology · colony patterns</option><option value="cosmology">Cosmology · cosmic structure</option><option value="physics">Physics · vector fields</option><option value="mathematics">Mathematics · dynamical forms</option><option value="generative">Generative · exploratory field</option></select></div>
+<div class="field"><label for="seed">Study seed</label><input id="seed" value="915762" inputmode="numeric" maxlength="18"><div class="hint">Same seed and settings produce the same rendering in this engine version.</div></div>
+<div class="field"><label for="density">Particle density <output id="densityOut">1,800</output></label><input id="density" type="range" min="300" max="4200" step="100" value="1800"></div>
+<div class="field"><label for="steps">Trace length <output id="stepsOut">90</output></label><input id="steps" type="range" min="25" max="180" step="5" value="90"></div>
+<div class="field"><label for="scale">Field scale <output id="scaleOut">1.00</output></label><input id="scale" type="range" min=".45" max="2.2" step=".05" value="1"></div>
+<div class="field"><label for="palette">Palette</label><select id="palette"><option value="ice">Polar light</option><option value="ember">Ember</option><option value="ocean">Deep ocean</option><option value="mono">Monochrome</option></select></div>
+<div class="buttons"><button class="primary" id="generate">Generate study</button><button id="randomSeed">New seed</button><button id="downloadPng">Export PNG</button><button id="downloadJson">Export record</button></div>
+<p class="hint" id="status" role="status" aria-live="polite">Ready. Generate a study to begin.</p>
+</aside>
+<section class="stage" aria-label="Generated visual study">
+<div class="canvas-wrap"><canvas id="art" width="1200" height="750" aria-label="Seeded generative field visualization"></canvas></div>
+<div class="canvas-caption"><span id="caption">DW LABS / GENERATIVE STUDY</span><span>Engine v0.1.0 · deterministic seeded rendering</span></div>
+<div class="meta"><div><strong>Domain</strong><span id="metaDomain">Biology</span></div><div><strong>Seed</strong><span id="metaSeed">915762</span></div><div><strong>Scientific status</strong><span>Generative exploration</span></div></div>
+<div class="notice"><strong>Research integrity:</strong> This engine generates visual patterns, not empirical biological, microbiological, cosmological, or physical evidence. A domain label describes the visual inspiration, not a validated scientific model. Scientific interpretation requires appropriate source data, equations, methods, and independent validation.</div>
+<p class="footer links">Part of the <a href="research/architecture/README.md">DW Labs research architecture</a>. Read the <a href="research/README.md">research library</a> and domain specifications.</p>
+</section></div></main>
+<script>
+(()=>{
+const canvas=document.getElementById('art'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const names={biology:'Biology',microbiology:'Microbiology',cosmology:'Cosmology & Astrophysics',physics:'Physics & Computational Dynamics',mathematics:'Mathematics & Applied Systems',generative:'Generative Intelligence & Visualization'};
+let lastRecord=null;
+function hashSeed(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+const palettes={ice:[[91,202,219],[168,225,231],[237,246,242],[115,146,224]],ember:[[239,119,76],[247,184,91],[255,222,170],[180,82,104]],ocean:[[46,130,173],[70,190,183],[157,218,210],[99,119,194]],mono:[[205,214,225],[153,171,191],[244,246,248],[109,128,151]]};
+function field(x,y,t,domain,scale,seedPhase){
+ const nx=x/canvas.width-.5,ny=y/canvas.height-.5;
+ const r=Math.hypot(nx,ny),a=Math.atan2(ny,nx),p=seedPhase;
+ let ang=0,mag=1;
+ if(domain==='biology'){ang=a+Math.sin(r*18*scale+p)*.75+Math.cos(a*5+p)*.22;mag=.65+Math.sin(r*24*scale+p)*.2}
+ else if(domain==='microbiology'){const cx=.22*Math.sin(p*7),cy=.18*Math.cos(p*9),dx=nx-cx,dy=ny-cy,aa=Math.atan2(dy,dx);ang=aa+Math.sin(Math.hypot(dx,dy)*34*scale+p)*.9;mag=.55+.45*Math.cos(Math.hypot(dx,dy)*42*scale+p)}
+ else if(domain==='cosmology'){ang=a+Math.log(1+r*12)*2.1*scale+Math.sin(a*3+p)*.25;mag=.7+Math.sin(r*22*scale+p)*.18}
+ else if(domain==='physics'){ang=Math.atan2(ny,nx)+Math.sin(nx*13*scale+p)*.8+Math.cos(ny*11*scale-p)*.7;mag=.8}
+ else if(domain==='mathematics'){ang=Math.atan2(ny,nx)+Math.sin(nx*17*scale+p)*Math.cos(ny*13*scale-p)*1.7;mag=.65+.3*Math.sin((nx*nx-ny*ny)*22*scale+p)}
+ else {ang=a+Math.sin(r*20*scale+p)*1.15+Math.sin(a*7+p)*.4;mag=.6+.35*Math.cos(r*30*scale+p)}
+ return [Math.cos(ang)*mag,Math.sin(ang)*mag];
+}
+function draw(){
+ const domain=$('domain').value,seed=$('seed').value.trim()||'0',density=+$('density').value,steps=+$('steps').value,scale=+$('scale').value,palette=palettes[$('palette').value];
+ const rand=rng(hashSeed(seed)),phase=rand()*Math.PI*2;
+ ctx.fillStyle='#070d17';ctx.fillRect(0,0,canvas.width,canvas.height);
+ // subtle field glow anchors composition without claiming physical measurement
+ const grad=ctx.createRadialGradient(600,365,20,600,365,620);grad.addColorStop(0,'rgba(55,105,132,.17)');grad.addColorStop(1,'rgba(5,12,23,0)');ctx.fillStyle=grad;ctx.fillRect(0,0,1200,750);
+ ctx.globalCompositeOperation='screen';ctx.lineWidth=.75;
+ for(let i=0;i<density;i++){
+  let x=rand()*canvas.width,y=rand()*canvas.height;
+  const col=palette[Math.floor(rand()*palette.length)],alpha=.16+rand()*.42;
+  ctx.strokeStyle='rgba('+col.join(',')+','+alpha+')';ctx.beginPath();ctx.moveTo(x,y);
+  for(let j=0;j<steps;j++){
+   const v=field(x,y,j,domain,scale,phase),step=1.65*scale;
+   x+=v[0]*step;y+=v[1]*step;
+   if(x<0||x>canvas.width||y<0||y>canvas.height)break;
+   ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+ }
+ ctx.globalCompositeOperation='source-over';
+ // restrained frame and label
+ ctx.strokeStyle='rgba(160,195,215,.28)';ctx.lineWidth=2;ctx.strokeRect(22,22,1156,706);
+ ctx.fillStyle='rgba(225,238,246,.82)';ctx.font='600 16px system-ui';ctx.fillText('DW LABS / GENERATIVE STUDY',42,54);
+ ctx.fillStyle='rgba(190,210,225,.72)';ctx.font='13px system-ui';ctx.fillText(names[domain].toUpperCase()+'  ·  SEED '+seed,42,77);
+ $('metaDomain').textContent=names[domain];$('metaSeed').textContent=seed;$('caption').textContent='DW LABS / GENERATIVE STUDY (ASH · SEED '+seed+')';
+ lastRecord={title:'DW Labs Generative Study',author_direction:'ASH · DW Labs',domain:domain,domain_label:names[domain],seed:seed,engine:'DW Labs Generative Research Studio',engine_version:'0.1.0',parameters:{particle_density:density,trace_length:steps,field_scale:scale,palette:$('palette').value},scientific_status:'Generative exploration — not empirical evidence',created_utc:new Date().toISOString(),reproducibility_note:'Same engine version, seed, and settings reproduce the same rendering in a compatible browser canvas implementation.'};
+ $('status').textContent='Study rendered. Export the image or its provenance record.';
+}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('generate').addEventListener('click',draw);
+$('randomSeed').addEventListener('click',()=>{$('seed').value=String(Math.floor(Math.random()*900000+100000));draw()});
+$('downloadPng').addEventListener('click',()=>{if(!lastRecord)draw();canvas.toBlob(b=>download(b,'dw-labs-study-'+lastRecord.seed+'.png'))});
+$('downloadJson').addEventListener('click',()=>{if(!lastRecord)draw();download(new Blob([JSON.stringify(lastRecord,null,2)],{type:'application/json'}),'dw-labs-study-'+lastRecord.seed+'.json')});
+['domain','seed','palette'].forEach(id=>$(id).addEventListener('change',draw));
+[['density','densityOut',v=>Number(v).toLocaleString()],['steps','stepsOut',v=>v],['scale','scaleOut',v=>Number(v).toFixed(2)]].forEach(([id,out,fmt])=>$(id).addEventListener('input',()=>{$(out).textContent=fmt($(id).value)}));
+draw();
+})();
+</script>
+</body></html>
