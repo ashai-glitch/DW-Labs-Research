@@ -2,7 +2,7 @@
 
 This workspace stores specifications and artifacts for DW Labs' scientific and generative visualizations.
 
-## Artifact types
+## Current prototype\n\n- [Open Research Visual Studio v0.2](studio-v0.2.html) — separate mathematics, biology, and microbiology visual model families, research-question capture, PNG/JSON export, and optional local image-threshold preview.\n- [Read the v0.2 scope and validation plan](STUDIO-V0.2-SPEC.md).\n\n## Artifact types
 
 - Reference visualizations derived from identified publications or datasets
 - Computational simulations with documented methods and parameters
