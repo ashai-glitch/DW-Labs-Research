@@ -133,3 +133,15 @@ Before coding the first metric, ASH must choose whether (w) is initially treated
 - a bounded exploratory coordinate with explicit boundary conditions.
 
 Do not silently choose among these: they lead to different models.
+
+
+## Computational implementation
+
+A reproducible exploratory A/B/C implementation is provided in this directory:
+- `run_pilot.py` — numerical integration, CSV export, parameter sweeps, and comparison plot.
+- `requirements.txt` — Python dependencies.
+- `README.md` — equations, run instructions, outputs, and interpretation limits.
+
+The implementation uses a deliberately simple softened-force toy model. Model B introduces one explicit phenomenological coupling parameter, alpha, through the effective radius. This is a testable modeling choice, not a consequence of the 5D metric written above. Model C is a separate 2D Newtonian control with dynamically evolving planar coordinates.
+
+Default parameters are demonstration settings, not a fit to the earlier CSV. A valid comparison to that dataset still requires its complete raw file and the exact original generator. The code has been committed but has not yet been executed in a clean environment; record runtime and convergence results before treating outputs as evidence.
