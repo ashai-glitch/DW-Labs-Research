@@ -17,6 +17,7 @@ This repository preserves the research architecture, domain workspaces, visualiz
 - [Research domains](research/domains/README.md)
 - [Generative visualization program](research/visualizations/README.md)
 - [Evidence and provenance](research/evidence/README.md)
+- [New asset ledger and preliminary valuation package (2026-12-20)](research/valuation/2026-12-20/README.md)
 
 ## Research domains
 
@@ -45,5 +46,13 @@ research/
 │   ├── mathematics-systems/
 │   └── generative-intelligence/
 ├── visualizations/
-└── evidence/
+├── evidence/
+└── valuation/
+    └── 2026-12-20/
+        ├── README.md
+        ├── DW-LABS-ASSET-VALUATION-2026-12-20.md
+        ├── ASSET-LEDGER.csv
+        ├── EVIDENCE-REGISTER.csv
+        ├── VALUATION-METHOD.md
+        └── GIT-BLOB-MANIFEST.txt
 ```
