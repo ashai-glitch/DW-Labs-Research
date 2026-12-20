@@ -37,14 +37,21 @@ The repository itself distinguishes specifications from implemented tools and st
 
 For an early-stage, pre-revenue research/software asset with limited public transaction comparables and no verified cash flows, a replacement-cost scenario is the most transparent preliminary method. It asks what a competent small team might reasonably need to spend to recreate the current documented deliverables—not what the founder's lifetime effort is worth and not what a future licensee might eventually earn.
 
-The $15,000–$45,000 range is a reasoned scenario allowance for recreating and integrating:
+The $15,000–$45,000 range is an illustrative rebuild scenario, not a record of actual labor expended:
+
+| Scenario | Assumed rebuild effort | Illustrative blended specialist rate | Indicated replacement cost |
+|---|---:|---:|---:|
+| Lower | 150 hours | $100/hour | $15,000 |
+| Upper | 300 hours | $150/hour | $45,000 |
+
+These hours and rates are valuation assumptions, not verified time records or contractor quotations. The scenario covers recreating and integrating:
 - research architecture and six domain workspace specifications;
 - governance and provenance specifications;
 - the seeded browser visualization prototype and its interface;
 - static architecture visualization and research-library organization;
 - the current cross-domain research proposal and documentation.
 
-This is not a timesheet-based calculation. No verified labor-hour ledger, contractor bids, or source-code audit was available. Therefore the range is indicative and low-confidence. A documented rebuild estimate from independent contractors could materially change it.
+No verified labor-hour ledger, contractor bids, or source-code audit was available. Therefore the range is indicative and low-confidence. Independent rebuild quotes could materially change it.
 
 ### Cross-checks not used to inflate the result
 
