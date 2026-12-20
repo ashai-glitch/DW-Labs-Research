@@ -7,7 +7,7 @@
 
 This package uses a preliminary replacement-cost scenario as its primary method because the asset set is early-stage and pre-revenue, and the available evidence does not establish comparable completed transactions or attributable future cash flows.
 
-The scenario range is USD $15,000–$45,000. It is not derived from a verified timesheet or contractor bid. It is an indicative estimate of the effort to recreate and integrate the inspected architecture, governance specifications, research workspaces, visualization prototype, diagram, and research documentation. This is why confidence in the monetary amount is low.
+The scenario range is USD $15,000–$45,000. It is an illustrative rebuild scenario: 150 hours at an assumed blended specialist rate of $100/hour at the low end, and 300 hours at an assumed blended rate of $150/hour at the high end. These hours and rates are assumptions for transparent scenario arithmetic, not verified labor records, current market quotations, or contractor bids. The estimate covers recreating and integrating the inspected architecture, governance specifications, six research workspaces, visualization prototype, diagram, and research documentation.
 
 ## Why other methods were not used
 
