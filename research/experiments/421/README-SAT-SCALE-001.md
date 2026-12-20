@@ -22,6 +22,7 @@ Requires Python 3.10+ and the standard library only.
 ```bash
 python dw_rne_sat_scale_001.py
 python dw_rne_sat_scale_001.py --sizes 20 30 40 60 80 --instances 10 --output results.csv
+python -m unittest -v test_dw_rne_sat_scale_001.py
 ```
 
 The current generator creates planted satisfiable 3-SAT instances at a fixed
@@ -29,10 +30,15 @@ clause-to-variable ratio (default 4.2). Every returned assignment is checked
 against every clause before the run is accepted. CSV output records decisions,
 propagations, clause scans, recursive states, memoization hits, and wall time.
 
+The exhaustive control test enumerates 163 two-variable CNF formula subsets
+(up to four clauses), compares both solver arms with brute-force truth-table
+evaluation, and verifies every returned witness. This is a small correctness
+control, not a scaling result.
+
 ## Interpretation limits
 
-1. The present generator covers planted satisfiable instances only.
-2. It does not yet cover unsatisfiable, adversarial, or historical input families.
+1. The benchmark generator currently covers planted satisfiable instances only.
+2. It does not yet cover random unsatisfiable, adversarial, or historical inputs.
 3. A memoization cache can consume substantial memory; current CSV does not yet
    measure peak memory.
 4. Runtime is machine- and environment-dependent. Decisions, scans, and states
@@ -43,7 +49,7 @@ propagations, clause scans, recursive states, memoization hits, and wall time.
 
 ## Next validation gates
 
-- Add exhaustive truth-table cross-checks for small CNFs, including UNSAT cases.
+- Run the committed test file in the target Python environment.
 - Add random UNSAT and adversarial families with reproducible seeds.
 - Add memory accounting and timeout handling.
 - Compare with a mature independent SAT solver when one is available.
