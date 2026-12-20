@@ -4,6 +4,11 @@
 
 This repository preserves the research architecture, domain workspaces, visualization specifications, and evidence records for DW Labs.
 
+## Download and run the software prototype
+
+- [DW Labs Workbench — portable software](software/dw_labs_workbench/README.md) — local browser interface, CLI, RNE research library, separate God Code workflow and Clarified Confidence Scale records, JSON/CSV export, and SHA-256 manifests. No third-party Python packages required.
+- [Software directory](software/README.md)
+
 ## Open the generator
 
 - [Launch the Generative Research Studio](index.html) — interactive seeded visualization with six domain-inspired modes, PNG export, and JSON provenance records.
