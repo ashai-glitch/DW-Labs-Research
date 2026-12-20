@@ -1,0 +1,26 @@
+name: Workbench tests
+
+on:
+  push:
+    paths:
+      - "software/dw_labs_workbench/**"
+      - ".github/workflows/test-workbench.yml"
+  pull_request:
+    paths:
+      - "software/dw_labs_workbench/**"
+      - ".github/workflows/test-workbench.yml"
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run Workbench unit tests
+        working-directory: software/dw_labs_workbench
+        run: python -m unittest discover -s tests -v
