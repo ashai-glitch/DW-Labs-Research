@@ -4,8 +4,9 @@ Valuation date: 2026-12-20
 Fingerprint type: GitHub file blob/content SHA values returned by the repository connector.
 Important: These identifiers are not represented as raw-file SHA-256 digests.
 
-fd1c23b0e0e9df450a47aac0fa96aebdb6ed37d89656c2aaaab8dbeef51d3ede  research/valuation/2026-12-20/README.md
+a3e09d6b14008ee126a35725cad851de3d408dbd295afdfcddd5754f5e96d34a  research/valuation/2026-12-20/README.md
 7970cc4ab23618647d02d3b4a5738b1f6d18916c9df59e2d4a66245d98ac185c  research/valuation/2026-12-20/DW-LABS-ASSET-VALUATION-2026-12-20.md
 0ec0166bd2597334b8c78c3f1293894921f68e3bf6592c30e8cfe6d8d6879573  research/valuation/2026-12-20/ASSET-LEDGER.csv
 3ac12f82faf600cfcaff0a4ac0d763e87200dc96dad2f3094bad970fbdbea826  research/valuation/2026-12-20/EVIDENCE-REGISTER.csv
+49205c4b33b387118fbc044390c3f9411d4b70c33ead816b5d6fbd6a079c03ca  research/valuation/2026-12-20/SIGMA-VERIFICATION-STATUS.md
 e0807aa333d24cddf62723ac5179ad8cf83d57952b4140bcf69696b3080c701c  research/valuation/2026-12-20/VALUATION-METHOD.md
