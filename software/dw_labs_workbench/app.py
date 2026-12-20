@@ -51,6 +51,7 @@ textarea{min-height:90px}button{padding:.65rem 1rem;border:0;border-radius:6px;b
 <label>Title</label><input name="title" required><label>Evidence class</label><select name="kind"><option>OBSERVATION</option><option>HYPOTHESIS</option><option>EXTERNAL_FINDING</option><option>DEMONSTRATION</option><option>OPEN_QUESTION</option><option>VERIFIED</option></select>
 <label>Research note</label><textarea name="text" required></textarea><label>Tags (comma separated)</label><input name="tags"><button>Retain in library</button></form>
 <form method="get" action="/"><label>Search retained information</label><input name="q" placeholder="Search title, text, tags"><button>Search</button></form><div id="entries">{{ENTRIES}}</div></section>
+<section><h2>Hart Integrated Research Spine</h2><p>Source-documented in the Hart Integrated Research Study v0.1 (16 December 2026). This is a cross-domain research architecture, distinct from both the God Code workflow and the Clarified Confidence Scale.</p><ol>{{SPINE}}</ol><p class="muted">The same architecture compares systems without claiming their physical mechanisms are identical.</p></section>
 <div class="grid"><section><h2>God Code / God Scale workflow</h2><p>Ten configurable stages. The original historical stage labels/order are not yet recovered; defaults are placeholders, not a claim about the original sequence.</p><ol>{{STAGES}}</ol><p class="muted">Workflow records reasoning progression. It does not assign statistical confidence.</p></section>
 <section><h2>Clarified Confidence Scale</h2><p>Separate model for confidence/threshold records.</p><ul><li>15/15 → 4σ</li><li>20/20 → 4.8σ</li><li>22/22 → 5σ</li></ul><p class="muted">Historical mapping only. Calibration formula and application to each run still need source recovery. Not an automatic p-value.</p></section></div>
 <section><h2>Model run ledger</h2><p>Keep ChatGPT and Muse/Moose runs separate. Use file import/export to preserve transcripts and exact inputs/outputs.</p>
@@ -63,7 +64,7 @@ def render(data, query=""):
     cards = "".join(f'<div class="card"><b>{e["title"]}</b> · {e["kind"]} · {e["created_at"]}<br>{e["text"]}<br><small>{e["id"]} · SHA-256 {e["sha256"]}</small></div>' for e in entries) or "<p>No matching entries yet.</p>"
     stages = "".join(f"<li>{s}</li>" for s in data["god_code_model"]["stage_labels"])
     runs = "".join(f'<div class="card"><b>{r["track"]}</b> · {r["label"]}<br><small>{r["run_id"]}</small><br>{r.get("reported_result", "")} {r.get("notes", "")}<br><small>{r.get("status", "")}</small></div>' for r in reversed(data.get("model_runs", []))) or "<p>No model runs recorded yet.</p>"
-    return HTML.replace("{{ENTRIES}}", cards).replace("{{STAGES}}", stages).replace("{{RUNS}}", runs)
+    return HTML.replace("{{ENTRIES}}", cards).replace("{{STAGES}}", stages).replace("{{SPINE}}", spine).replace("{{RUNS}}", runs)
 
 class Handler(BaseHTTPRequestHandler):
     def respond(self, body, status=200, ctype="text/html; charset=utf-8"):
