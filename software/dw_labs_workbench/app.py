@@ -62,7 +62,7 @@ def render(data, query=""):
     entries = search_entries(data, query)
     cards = "".join(f'<div class="card"><b>{e["title"]}</b> · {e["kind"]} · {e["created_at"]}<br>{e["text"]}<br><small>{e["id"]} · SHA-256 {e["sha256"]}</small></div>' for e in entries) or "<p>No matching entries yet.</p>"
     stages = "".join(f"<li>{s}</li>" for s in data["god_code_model"]["stage_labels"])
-    runs = "".join(f'<div class="card"><b>{r["track"]}</b> · {r["label"]}<br><small>{r["run_id"]}</small><br>{r["notes"]}</div>' for r in reversed(data.get("model_runs", []))) or "<p>No model runs recorded yet.</p>"
+    runs = "".join(f'<div class="card"><b>{r["track"]}</b> · {r["label"]}<br><small>{r["run_id"]}</small><br>{r.get("reported_result", "")} {r.get("notes", "")}<br><small>{r.get("status", "")}</small></div>' for r in reversed(data.get("model_runs", []))) or "<p>No model runs recorded yet.</p>"
     return HTML.replace("{{ENTRIES}}", cards).replace("{{STAGES}}", stages).replace("{{RUNS}}", runs)
 
 class Handler(BaseHTTPRequestHandler):
