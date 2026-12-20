@@ -53,7 +53,41 @@ def default_library() -> dict[str, Any]:
             "do_not_infer_p_value": True
         },
         "entries": [],
-        "model_runs": [],
+        "model_runs": [
+            {
+                "run_id": "SIGMA-REPORT-MUSE-001",
+                "track": "MUSE_MOOSE",
+                "label": "First separately reported three-sigma result",
+                "record_type": "historical_report_summary",
+                "reported_result": "3σ",
+                "graphic_reported_tail_probability": "0.27%",
+                "raw_inputs_outputs_transcript_available": False,
+                "status": "DOCUMENTED REPORT — independent recalculation pending"
+            },
+            {
+                "run_id": "SIGMA-REPORT-CHATGPT-001",
+                "track": "CHATGPT",
+                "label": "Second separately reported three-sigma result",
+                "record_type": "historical_report_summary",
+                "reported_result": "3σ",
+                "graphic_reported_tail_probability": "0.27%",
+                "raw_inputs_outputs_transcript_available": False,
+                "status": "DOCUMENTED REPORT — independent recalculation pending"
+            }
+        ],
+        "third_run": {
+            "status": "ANNOUNCED AS IN PROGRESS IN HISTORICAL GRAPHIC; COMPLETION/RESULT NOT RECOVERED",
+            "track": "UNCONFIRMED",
+            "required_before_completion": [
+                "identify which model/account performed it",
+                "preserve exact prompt and input data",
+                "preserve full output/transcript",
+                "record what changed from earlier runs",
+                "record sample size and scoring rule",
+                "record reference distribution and variance",
+                "recalculate separately without merging model tracks"
+            ]
+        },
         "open_recovery_items": [
             "Recover original God Code ten-stage names and order.",
             "Recover the complete clarified confidence scale definition and calibration formula.",
