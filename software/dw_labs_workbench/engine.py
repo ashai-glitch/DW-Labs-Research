@@ -1,0 +1,120 @@
+"""Core DW Labs Workbench logic. Standard library only."""
+from __future__ import annotations
+from dataclasses import dataclass, asdict
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+from typing import Any
+
+PROVISIONAL_GOD_CODE_STAGES = [
+    "Stage 1 (label pending source recovery)",
+    "Stage 2 (label pending source recovery)",
+    "Stage 3 (label pending source recovery)",
+    "Stage 4 (label pending source recovery)",
+    "Stage 5 (label pending source recovery)",
+    "Stage 6 (label pending source recovery)",
+    "Stage 7 (label pending source recovery)",
+    "Stage 8 (label pending source recovery)",
+    "Stage 9 (label pending source recovery)",
+    "Stage 10 (label pending source recovery)",
+]
+HISTORICAL_THRESHOLD_MAPPING = [
+    {"trials": "15/15", "reported_threshold": "4σ"},
+    {"trials": "20/20", "reported_threshold": "4.8σ"},
+    {"trials": "22/22", "reported_threshold": "5σ"},
+]
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+def digest_text(text: str) -> str:
+    return sha256(text.encode("utf-8")).hexdigest()
+
+def default_library() -> dict[str, Any]:
+    return {
+        "schema_version": "0.1.0",
+        "project": "DW Labs Research Workbench",
+        "research_direction": "ASH / DW Labs LLC",
+        "god_code_model": {
+            "model_id": "GOD-CODE-01",
+            "name": "God Code / God Scale workflow",
+            "purpose": "Record the user's staged reasoning and challenge/integration process.",
+            "stage_labels": PROVISIONAL_GOD_CODE_STAGES,
+            "stage_labels_status": "PROVISIONAL — original historical labels/order not yet recovered",
+            "independent_of_confidence_scale": True
+        },
+        "confidence_model": {
+            "model_id": "CLARIFIED-CONFIDENCE-01",
+            "name": "Clarified Confidence Scale",
+            "purpose": "Record confidence/threshold assessments independently of the God Code workflow.",
+            "historical_threshold_mapping": HISTORICAL_THRESHOLD_MAPPING,
+            "mapping_status": "Historical user-reported mapping; calibration formula and run-level application require source recovery.",
+            "do_not_infer_p_value": True
+        },
+        "entries": [],
+        "model_runs": [],
+        "open_recovery_items": [
+            "Recover original God Code ten-stage names and order.",
+            "Recover the complete clarified confidence scale definition and calibration formula.",
+            "Recover raw inputs, outputs, transcripts, sample definitions and reference distributions for each model run.",
+            "Identify and complete the announced third run without merging the Muse/Moose and ChatGPT tracks."
+        ]
+    }
+
+def load_library(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        data = default_library()
+        save_library(path, data)
+        return data
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or "entries" not in data:
+        raise ValueError("Library file has an invalid schema.")
+    return data
+
+def save_library(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+def add_entry(data: dict[str, Any], title: str, kind: str, text: str,
+              source: str = "user-entered", tags: list[str] | None = None) -> dict[str, Any]:
+    body = text.strip()
+    item = {
+        "id": f"RNE-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}",
+        "created_at": utc_now(), "title": title.strip(), "kind": kind.upper(),
+        "text": body, "source": source, "tags": tags or [],
+        "status": "UNRESOLVED", "sha256": digest_text(body),
+        "evidence_class": kind.upper() if kind.upper() in {
+            "OBSERVATION", "HYPOTHESIS", "EXTERNAL_FINDING", "DEMONSTRATION",
+            "VERIFIED", "OPEN_QUESTION"} else "UNCLASSIFIED"
+    }
+    data["entries"].append(item)
+    return item
+
+def search_entries(data: dict[str, Any], query: str = "") -> list[dict[str, Any]]:
+    terms = query.lower().split()
+    found = []
+    for item in reversed(data.get("entries", [])):
+        haystack = " ".join([item.get("title", ""), item.get("text", ""),
+                             " ".join(item.get("tags", [])), item.get("kind", "")]).lower()
+        if all(term in haystack for term in terms):
+            found.append(item)
+    return found
+
+def record_model_run(data: dict[str, Any], track: str, run_label: str,
+                     inputs: str, outputs: str, notes: str = "") -> dict[str, Any]:
+    if track not in {"CHATGPT", "MUSE_MOOSE", "OTHER"}:
+        raise ValueError("track must be CHATGPT, MUSE_MOOSE, or OTHER")
+    record = {
+        "run_id": f"RUN-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}",
+        "track": track, "label": run_label, "created_at": utc_now(),
+        "inputs": inputs, "outputs": outputs, "notes": notes,
+        "input_sha256": digest_text(inputs), "output_sha256": digest_text(outputs),
+        "independent_track": True,
+        "statistical_status": "NOT_RECALCULATED — retain raw data and calculate separately"
+    }
+    data.setdefault("model_runs", []).append(record)
+    return record
