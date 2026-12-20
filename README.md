@@ -4,9 +4,15 @@
 
 This repository preserves the research architecture, domain workspaces, visualization specifications, and evidence records for DW Labs.
 
-## Open the generator\n\n- [Launch the Generative Research Studio](index.html) — interactive seeded visualization with six domain-inspired modes, PNG export, and JSON provenance records.\n- [Research library index](research/README.md)\n\n## Start here
+## Open the generator
+
+- [Launch the Generative Research Studio](index.html) — interactive seeded visualization with six domain-inspired modes, PNG export, and JSON provenance records.
+- [Research library index](research/README.md)
+
+## Start here
 
 - [Multidisciplinary research architecture](research/architecture/DW-LABS-MULTIDISCIPLINARY-RESEARCH-ARCHITECTURE.md)
+- [Operational governance and AI safety architecture](research/governance/DW-SRG-001-shared-responsibility-governance-architecture.md)
 - [Architecture visual and rendering guide](research/architecture/README.md)
 - [Research domains](research/domains/README.md)
 - [Generative visualization program](research/visualizations/README.md)
@@ -30,6 +36,7 @@ This repository distinguishes reference material, observations, hypotheses, simu
 ```text
 research/
 ├── architecture/
+├── governance/
 ├── domains/
 │   ├── biology/
 │   ├── microbiology/
