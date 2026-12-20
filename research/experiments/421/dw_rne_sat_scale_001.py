@@ -54,7 +54,6 @@ def solve(cnf, retained=False):
         if retained and clauses in failed:
             stats.cache_hits += 1
             return None
-
         current = clauses
         forced = {}
         while True:
@@ -74,10 +73,6 @@ def solve(cnf, retained=False):
                 return None
             if not current:
                 return {abs(k): k > 0 for k in forced}
-
-        if not current:
-            return {abs(k): k > 0 for k in forced}
-
         lit = choose_literal(current)
         stats.decisions += 1
         for choice in (lit, -lit):
@@ -122,38 +117,72 @@ def planted_3sat(n, m, seed):
         cnf.append(clause)
     return cnf
 
+def forced_unsat_3sat(n, m, seed):
+    """Unsatisfiable 3-SAT family: all eight sign patterns on variables 1,2,3."""
+    if n < 3 or m < 8:
+        raise ValueError("forced_unsat requires n >= 3 and m >= 8")
+    rng = random.Random(seed)
+    cnf = []
+    for mask in range(8):
+        clause = tuple((i + 1) if (mask >> i) & 1 else -(i + 1) for i in range(3))
+        cnf.append(clause)
+    seen = {tuple(sorted(c, key=lambda x: (abs(x), x < 0))) for c in cnf}
+    while len(cnf) < m:
+        vars_ = rng.sample(range(1, n + 1), 3)
+        clause = tuple(v if rng.random() < .5 else -v for v in vars_)
+        key = tuple(sorted(clause, key=lambda x: (abs(x), x < 0)))
+        if key not in seen:
+            seen.add(key)
+            cnf.append(clause)
+    return cnf
+
 def run(args):
     rows = []
     for n in args.sizes:
         m = int(args.ratio * n)
         for instance in range(args.instances):
             seed = args.seed + n * 1009 + instance
-            cnf = planted_3sat(n, m, seed)
-            for arm, retained in (("baseline", False), ("retained_state", True)):
-                start = time.perf_counter()
-                assignment, stats = solve(cnf, retained=retained)
-                elapsed = time.perf_counter() - start
-                valid = verify(cnf, assignment)
-                rows.append({
-                    "family": "planted_satisfiable", "n": n, "m": m,
-                    "instance": instance, "seed": seed, "arm": arm,
-                    "sat_result": assignment is not None, "witness_verified": valid,
-                    "seconds": f"{elapsed:.9f}", "decisions": stats.decisions,
-                    "propagations": stats.propagations, "clause_scans": stats.clause_scans,
-                    "states": stats.states, "cache_hits": stats.cache_hits,
-                })
-                if assignment is None or not valid:
-                    raise RuntimeError(f"Correctness gate failed: n={n}, instance={instance}, arm={arm}")
+            for family in args.families:
+                if family == "planted_satisfiable":
+                    cnf = planted_3sat(n, m, seed)
+                    expected_sat = True
+                elif family == "forced_unsat":
+                    cnf = forced_unsat_3sat(n, max(m, 8), seed)
+                    expected_sat = False
+                else:
+                    raise ValueError(f"unknown family: {family}")
+                for arm, retained in (("baseline", False), ("retained_state", True)):
+                    start = time.perf_counter()
+                    assignment, stats = solve(cnf, retained=retained)
+                    elapsed = time.perf_counter() - start
+                    sat_result = assignment is not None
+                    valid = verify(cnf, assignment) if sat_result else None
+                    rows.append({
+                        "family": family, "n": n, "m": len(cnf),
+                        "instance": instance, "seed": seed, "arm": arm,
+                        "sat_result": sat_result, "witness_verified": valid,
+                        "seconds": f"{elapsed:.9f}", "decisions": stats.decisions,
+                        "propagations": stats.propagations, "clause_scans": stats.clause_scans,
+                        "states": stats.states, "cache_hits": stats.cache_hits,
+                    })
+                    if sat_result != expected_sat or (sat_result and not valid):
+                        raise RuntimeError(
+                            f"Correctness gate failed: family={family}, n={n}, "
+                            f"instance={instance}, arm={arm}"
+                        )
     with open(args.output, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    print(f"wrote {len(rows)} rows to {args.output}; all returned witnesses verified")
+    print(f"wrote {len(rows)} rows to {args.output}; all expected SAT/UNSAT outcomes passed")
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--sizes", type=int, nargs="+", default=[20, 30, 40, 60])
     p.add_argument("--instances", type=int, default=5)
+    p.add_argument("--families", nargs="+",
+                   default=["planted_satisfiable", "forced_unsat"],
+                   choices=["planted_satisfiable", "forced_unsat"])
     p.add_argument("--ratio", type=float, default=4.2, help="clauses per variable")
     p.add_argument("--seed", type=int, default=421)
     p.add_argument("--output", default="sat_scale_results.csv")
