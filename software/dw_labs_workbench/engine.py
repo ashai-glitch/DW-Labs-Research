@@ -1,6 +1,5 @@
 """Core DW Labs Workbench logic. Standard library only."""
 from __future__ import annotations
-from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -166,3 +165,22 @@ def record_model_run(data: dict[str, Any], track: str, run_label: str,
     }
     data.setdefault("model_runs", []).append(record)
     return record
+
+def merge_records(existing: list[dict[str, Any]], incoming: list[dict[str, Any]], key: str) -> int:
+    """Append imported records once, keyed by stable record ID; reject malformed records."""
+    if not isinstance(existing, list) or not isinstance(incoming, list):
+        raise ValueError("Imported record collections must be JSON arrays.")
+    known = set()
+    for record in existing:
+        if isinstance(record, dict) and record.get(key):
+            known.add(str(record[key]))
+    added = 0
+    for record in incoming:
+        if not isinstance(record, dict) or not record.get(key):
+            raise ValueError(f"Every imported record must contain a non-empty {key}.")
+        record_id = str(record[key])
+        if record_id not in known:
+            existing.append(record)
+            known.add(record_id)
+            added += 1
+    return added
