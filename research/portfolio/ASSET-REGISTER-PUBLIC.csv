@@ -1,0 +1,16 @@
+asset_group,public_label,status,public_description
+P-001,Research architecture,Documented specification,Shared architecture for organizing multidisciplinary research questions and evidence.
+P-002,Shared-responsibility governance,Documented specification,Human-directed governance and provenance principles for AI-assisted workflows.
+P-003,Information retention and continuity,Research architecture,Research direction for preserving unresolved information and retrieving relevant context.
+P-004,Computational Workbench,Implemented prototype,Local Python research library with record management and integrity-checked exports.
+P-005,Generative Research Studio,Implemented prototype,Seeded browser-based visualization tool for exploratory visual studies.
+P-006,Multidisciplinary domain workspaces,Documented workspaces,Organized research areas spanning biological, physical, mathematical, and generative domains.
+P-007,Architecture visualization,Implemented visual asset,Static visual representation of the public research architecture.
+P-008,Integrated research methodology,Documented synthesis,Cross-domain method for studying initial conditions, exchange, persistence, structural change, environment, and feedback.
+P-009,Environmental energy research,Research hypothesis,Research questions about reciprocal system-environment effects and energy retention.
+P-010,Dynamic mass-energy-time research,Research hypothesis,Owner-originated physical research direction requiring operational definitions and discriminating tests.
+P-011,Computational transformation research,Preliminary report,Preliminary numerical report with independent source execution and broader reproducibility still pending.
+P-012,Statistical cross-model work,Recovery required,Historical statistical claims require raw observations and reproducible calculations before verification.
+P-013,Imaging and signal concepts,Research concept,Imaging and signal-analysis concepts requiring source datasets and controlled validation.
+P-014,Biomedical and wearable concepts,Research concept,Early-stage research concepts; no clinical or engineering validation implied.
+P-015,Research publications and collaboration materials,Public-facing records,Selected public-facing research and collaboration materials; publication status varies.
