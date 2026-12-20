@@ -11,6 +11,7 @@ This is a new package created from a fresh inspection of the current GitHub repo
 - `DW-LABS-ASSET-VALUATION-2026-12-20.md` — executive valuation, scope, range, confidence, and limitations.
 - `ASSET-LEDGER.csv` — itemized inventory of identified assets and status.
 - `EVIDENCE-REGISTER.csv` — verification status, fingerprints, and evidence gaps.
+- `SIGMA-VERIFICATION-STATUS.md` — explicit Sigma evidence status and recalculation requirements.
 - `VALUATION-METHOD.md` — method, evidence rules, external methodology references.
 - `GIT-BLOB-MANIFEST.txt` — GitHub blob identifiers for package files. These are Git object fingerprints, not raw-file SHA-256 digests.
 
@@ -47,6 +48,7 @@ DW-Labs-Research/
             ├── DW-LABS-ASSET-VALUATION-2026-12-20.md
             ├── ASSET-LEDGER.csv
             ├── EVIDENCE-REGISTER.csv
+            ├── SIGMA-VERIFICATION-STATUS.md
             ├── VALUATION-METHOD.md
             └── GIT-BLOB-MANIFEST.txt
 ```
