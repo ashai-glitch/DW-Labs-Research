@@ -1,0 +1,11 @@
+DW Labs Asset & Valuation Package
+Package ID: DW-VAL-2026-12-20-001
+Valuation date: 2026-12-20
+Fingerprint type: GitHub file blob/content SHA values returned by the repository connector.
+Important: These identifiers are not represented as raw-file SHA-256 digests.
+
+fd1c23b0e0e9df450a47aac0fa96aebdb6ed37d89656c2aaaab8dbeef51d3ede  research/valuation/2026-12-20/README.md
+30d95416288f1e5ee17ea6d7712c262679c1b8d4c9aee01ae92659c66891f7b5  research/valuation/2026-12-20/DW-LABS-ASSET-VALUATION-2026-12-20.md
+0ec0166bd2597334b8c78c3f1293894921f68e3bf6592c30e8cfe6d8d6879573  research/valuation/2026-12-20/ASSET-LEDGER.csv
+3ac12f82faf600cfcaff0a4ac0d763e87200dc96dad2f3094bad970fbdbea826  research/valuation/2026-12-20/EVIDENCE-REGISTER.csv
+18b537275a8605cb95da2057b6c64a8ce55f98c4bd60beeee4c13ef09fe3a83e  research/valuation/2026-12-20/VALUATION-METHOD.md
