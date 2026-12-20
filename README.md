@@ -53,6 +53,7 @@ research/
         ├── DW-LABS-ASSET-VALUATION-2026-12-20.md
         ├── ASSET-LEDGER.csv
         ├── EVIDENCE-REGISTER.csv
+        ├── SIGMA-VERIFICATION-STATUS.md
         ├── VALUATION-METHOD.md
         └── GIT-BLOB-MANIFEST.txt
 ```
