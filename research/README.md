@@ -1,10 +1,11 @@
 # DW Labs Research Library
 
-This directory contains the research architecture, domain specifications, generative visualization tools, and evidence records.
+This directory contains the research architecture, governance specifications, domain workspaces, generative visualization tools, and evidence records.
 
 ## Main areas
 
 - [Architecture](architecture/README.md) — shared research system map and renderable visual.
+- [Governance](governance/DW-SRG-001-shared-responsibility-governance-architecture.md) — proposed human-directed, shared-responsibility governance architecture for AI-assisted and multi-agent workflows.
 - [Domains](domains/README.md) — six scientific and generative research workspaces.
 - [Visualizations](visualizations/README.md) — seeded generative studies and visual artifacts.
 - [Evidence](evidence/README.md) — provenance and validation records.
