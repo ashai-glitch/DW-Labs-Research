@@ -1,0 +1,1 @@
+# DW Labs software\n\nThe portable local-first prototype is in [dw_labs_workbench](dw_labs_workbench/README.md). It uses Python's standard library and keeps the God Code workflow separate from the Clarified Confidence Scale. Download the repository ZIP from GitHub to install it on another computer.\n
