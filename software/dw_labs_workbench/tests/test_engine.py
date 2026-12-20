@@ -21,7 +21,7 @@ class WorkbenchTests(unittest.TestCase):
 
             csv_path = out / "research_entries.csv"
             raw_bytes = csv_path.read_bytes()
-            self.assertIn(b"\\r\\n", raw_bytes)
+            self.assertIn(b"\r\n", raw_bytes)
             manifest = {}
             for line in (out / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
                 checksum, filename = line.split("  ", 1)
