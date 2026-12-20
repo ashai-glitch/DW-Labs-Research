@@ -13,11 +13,15 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual(search_entries(d,"sample")[0]["id"],e["id"])
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/"library.json"; save_library(p,d); self.assertEqual(load_library(p)["entries"][0]["title"],"test")
+    def test_historical_reports_and_research_spine(self):
+        d=default_library()
+        self.assertEqual([r["track"] for r in d["model_runs"]],["MUSE_MOOSE","CHATGPT"])
+        self.assertEqual(len(d["hart_integrated_research_spine"]["stages"]),6)
     def test_model_tracks_separate(self):
         d=default_library()
         a=record_model_run(d,"CHATGPT","run A","input A","output A")
         b=record_model_run(d,"MUSE_MOOSE","run B","input B","output B")
         self.assertNotEqual(a["run_id"],b["run_id"])
-        self.assertEqual([r["track"] for r in d["model_runs"]],["CHATGPT","MUSE_MOOSE"])
+        self.assertEqual([r["track"] for r in d["model_runs"][-2:]],["CHATGPT","MUSE_MOOSE"])
 
 if __name__=="__main__": unittest.main()
