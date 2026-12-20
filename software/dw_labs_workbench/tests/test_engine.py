@@ -1,12 +1,42 @@
-import tempfile, unittest
+import hashlib, tempfile, unittest
+from unittest.mock import patch
 from pathlib import Path
 from engine import (
     default_library, add_entry, search_entries, record_model_run,
-    save_library, load_library, merge_records,
+    save_library, load_library, merge_records, digest_text,
 )
-from app import render
+from app import render, export_data
 
 class WorkbenchTests(unittest.TestCase):
+
+    def test_export_manifest_hashes_exact_file_bytes(self):
+        d = default_library()
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            library = root / "library.json"
+            save_library(library, d)
+            out = root / "export"
+            with patch("app.LIBRARY", library):
+                export_data(out)
+
+            csv_path = out / "research_entries.csv"
+            raw_bytes = csv_path.read_bytes()
+            self.assertIn(b"\\r\\n", raw_bytes)
+            manifest = {}
+            for line in (out / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+                checksum, filename = line.split("  ", 1)
+                manifest[filename] = checksum
+
+            self.assertEqual(
+                manifest["research_entries.csv"],
+                hashlib.sha256(raw_bytes).hexdigest(),
+            )
+            # Text-mode reads normalize CRLF to LF; they are not file-byte hashes.
+            self.assertNotEqual(
+                manifest["research_entries.csv"],
+                digest_text(csv_path.read_text(encoding="utf-8")),
+            )
+
     def test_separate_models(self):
         d = default_library()
         self.assertNotEqual(d["god_code_model"]["model_id"], d["confidence_model"]["model_id"])
