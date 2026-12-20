@@ -12,7 +12,7 @@ This is a new package created from a fresh inspection of the current GitHub repo
 - `ASSET-LEDGER.csv` — itemized inventory of identified assets and status.
 - `EVIDENCE-REGISTER.csv` — verification status, fingerprints, and evidence gaps.
 - `VALUATION-METHOD.md` — method, evidence rules, external methodology references.
-- `SHA256-MANIFEST.txt` — SHA-256 digests of the exact UTF-8 package file contents prepared for this commit.
+- `GIT-BLOB-MANIFEST.txt` — GitHub blob identifiers for package files. These are Git object fingerprints, not raw-file SHA-256 digests.
 
 ## Preliminary indication
 
@@ -48,14 +48,14 @@ DW-Labs-Research/
             ├── ASSET-LEDGER.csv
             ├── EVIDENCE-REGISTER.csv
             ├── VALUATION-METHOD.md
-            └── SHA256-MANIFEST.txt
+            └── GIT-BLOB-MANIFEST.txt
 ```
 
 The six domain folders are documented workspaces; their READMEs explicitly state that domain-specific engines remain pending. The root `index.html` is an implemented seeded visualization prototype, not a validated scientific simulator.
 
 ## Verification status
 
-GitHub blob identifiers are listed for fetched source artifacts. They are not raw-file SHA-256 checksums. A complete SHA-256 manifest hashes the exact UTF-8 content of the package documents as prepared for publication. Statistical Sigma verification and computational pilot reproduction remain open until raw data and execution bundles are available.
+GitHub blob identifiers are recorded for fetched source artifacts. They are not raw-file SHA-256 checksums. Statistical Sigma verification and computational pilot reproduction remain open until raw data and execution bundles are available.
 
 ## Use
 
