@@ -30,6 +30,10 @@ def utc_now() -> str:
 def digest_text(text: str) -> str:
     return sha256(text.encode("utf-8")).hexdigest()
 
+def digest_bytes(content: bytes) -> str:
+    """Return SHA-256 of exact file bytes without text decoding or newline conversion."""
+    return sha256(content).hexdigest()
+
 def default_library() -> dict[str, Any]:
     return {
         "schema_version": "0.1.0",
