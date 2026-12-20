@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """DW-RNE-SAT-SCALE-001 successor benchmark.
 
-A transparent DPLL baseline compared with the same solver plus failed-state
-memoization (the retained-state experimental arm). This is NOT the historical
-RNE implementation and makes no polynomial-time claim.
-
-CNF literals are signed 1-based integers. A clause is a tuple/list of literals.
+Transparent DPLL baseline vs. the same solver plus exact failed-state
+memoization. This is NOT the historical RNE implementation and makes no
+polynomial-time claim. CNF literals are signed 1-based integers.
 """
 from __future__ import annotations
-import argparse, csv, random, time
+import argparse
+import csv
+import random
+import time
 from dataclasses import dataclass
-from typing import Optional
 
 @dataclass
 class Stats:
@@ -33,7 +33,6 @@ def simplify(clauses, lit, stats):
     return tuple(out)
 
 def canonical(clauses):
-    # Stable exact representation; duplicate clauses are removed.
     return tuple(sorted(set(tuple(sorted(c, key=lambda x: (abs(x), x < 0))) for c in clauses)))
 
 def choose_literal(clauses):
@@ -41,12 +40,12 @@ def choose_literal(clauses):
     for clause in clauses:
         for lit in clause:
             counts[lit] = counts.get(lit, 0) + 1
-    # Highest occurrence; deterministic tie-break.
     return max(counts, key=lambda x: (counts[x], -abs(x), x > 0))
 
 def solve(cnf, retained=False):
     stats = Stats()
     failed = set()
+
     def search(clauses):
         clauses = canonical(clauses)
         stats.states += 1
@@ -55,7 +54,7 @@ def solve(cnf, retained=False):
         if retained and clauses in failed:
             stats.cache_hits += 1
             return None
-        # Repeated unit propagation.
+
         current = clauses
         forced = {}
         while True:
@@ -63,18 +62,22 @@ def solve(cnf, retained=False):
             if unit is None:
                 break
             if -unit in forced:
-                if retained: failed.add(clauses)
+                if retained:
+                    failed.add(clauses)
                 return None
             forced[unit] = True
             stats.propagations += 1
             current = simplify(current, unit, stats)
             if current is None:
-                if retained: failed.add(clauses)
+                if retained:
+                    failed.add(clauses)
                 return None
             if not current:
                 return {abs(k): k > 0 for k in forced}
+
         if not current:
             return {abs(k): k > 0 for k in forced}
+
         lit = choose_literal(current)
         stats.decisions += 1
         for choice in (lit, -lit):
@@ -82,13 +85,14 @@ def solve(cnf, retained=False):
             if nxt is not None:
                 result = search(nxt)
                 if result is not None:
+                    result[abs(choice)] = choice > 0
                     result.update({abs(k): k > 0 for k in forced})
                     return result
         if retained:
             failed.add(current)
         return None
-    answer = search(tuple(tuple(c) for c in cnf))
-    return answer, stats
+
+    return search(tuple(tuple(c) for c in cnf)), stats
 
 def verify(cnf, assignment):
     if assignment is None:
@@ -97,6 +101,8 @@ def verify(cnf, assignment):
                for clause in cnf)
 
 def planted_3sat(n, m, seed):
+    if n < 3:
+        raise ValueError("3-SAT requires at least three variables")
     rng = random.Random(seed)
     hidden = {i: bool(rng.getrandbits(1)) for i in range(1, n + 1)}
     cnf, seen = [], set()
@@ -104,21 +110,22 @@ def planted_3sat(n, m, seed):
         vars_ = rng.sample(range(1, n + 1), 3)
         clause = tuple(v if rng.random() < .5 else -v for v in vars_)
         key = tuple(sorted(clause, key=lambda x: (abs(x), x < 0)))
-        if key in seen: continue
-        seen.add(key)
+        if key in seen:
+            continue
         if not any(hidden[abs(x)] == (x > 0) for x in clause):
             j = rng.randrange(3)
-            clause = clause[:j] + (-clause[j],) + clause[j+1:]
+            clause = clause[:j] + (-clause[j],) + clause[j + 1:]
             key = tuple(sorted(clause, key=lambda x: (abs(x), x < 0)))
-            if key in seen: continue
-            seen.add(key)
+            if key in seen:
+                continue
+        seen.add(key)
         cnf.append(clause)
     return cnf
 
 def run(args):
     rows = []
     for n in args.sizes:
-        m = args.ratio * n
+        m = int(args.ratio * n)
         for instance in range(args.instances):
             seed = args.seed + n * 1009 + instance
             cnf = planted_3sat(n, m, seed)
@@ -139,7 +146,8 @@ def run(args):
                     raise RuntimeError(f"Correctness gate failed: n={n}, instance={instance}, arm={arm}")
     with open(args.output, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
-        writer.writeheader(); writer.writerows(rows)
+        writer.writeheader()
+        writer.writerows(rows)
     print(f"wrote {len(rows)} rows to {args.output}; all returned witnesses verified")
 
 def main():
