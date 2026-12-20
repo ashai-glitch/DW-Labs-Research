@@ -1,6 +1,6 @@
 # DW Labs Research Library
 
-This directory contains the research architecture, governance specifications, domain workspaces, generative visualization tools, and evidence records.
+This directory contains the research architecture, governance specifications, domain workspaces, generative visualization tools, evidence records, and asset valuation packages.
 
 ## Main areas
 
@@ -9,6 +9,7 @@ This directory contains the research architecture, governance specifications, do
 - [Domains](domains/README.md) — six scientific and generative research workspaces.
 - [Visualizations](visualizations/README.md) — seeded generative studies and visual artifacts.
 - [Evidence](evidence/README.md) — provenance and validation records.
+- [Valuation](valuation/2026-12-20/README.md) — new repository asset ledger, evidence register, and preliminary valuation dated 2026-12-20.
 
 ## Interactive generator
 
