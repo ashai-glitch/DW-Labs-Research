@@ -5,7 +5,7 @@ import argparse, csv, html, json, os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
-from engine import load_library, save_library, add_entry, search_entries, record_model_run, digest_text, merge_records
+from engine import load_library, save_library, add_entry, search_entries, record_model_run, digest_text, digest_bytes, merge_records
 
 BASE = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("DW_LABS_DATA_DIR", BASE / "data"))
@@ -32,7 +32,7 @@ def export_data(out: Path):
     manifest = []
     for p in sorted(out.iterdir()):
         if p.is_file() and p.name != "SHA256SUMS.txt":
-            manifest.append(f"{digest_text(p.read_text(encoding='utf-8'))}  {p.name}")
+            manifest.append(f"{digest_bytes(p.read_bytes())}  {p.name}")
     (out / "SHA256SUMS.txt").write_text("\n".join(manifest) + "\n", encoding="utf-8")
     return out
 
