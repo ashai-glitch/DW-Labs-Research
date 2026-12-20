@@ -44,6 +44,20 @@ def default_library() -> dict[str, Any]:
             "stage_labels_status": "PROVISIONAL — original historical labels/order not yet recovered",
             "independent_of_confidence_scale": True
         },
+        "hart_integrated_research_spine": {
+            "model_id": "HART-INTEGRATED-SPINE-001",
+            "source": "Hart Integrated Research Study v0.1, 16 December 2026",
+            "status": "SOURCE-DOCUMENTED RESEARCH ARCHITECTURE",
+            "stages": [
+                "Initial conditions",
+                "Input and exchange",
+                "Persistence",
+                "Structural change",
+                "Environmental modification",
+                "Feedback and recurrence"
+            ],
+            "purpose": "Cross-domain research organization; mechanisms and equations remain domain-specific."
+        },
         "confidence_model": {
             "model_id": "CLARIFIED-CONFIDENCE-01",
             "name": "Clarified Confidence Scale",
