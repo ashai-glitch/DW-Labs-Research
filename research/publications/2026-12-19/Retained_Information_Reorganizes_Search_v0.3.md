@@ -84,7 +84,7 @@ Research direction, core question, and experimental concept: Anthony Stephano Ha
 
 The manuscript is based on the recovered DW Labs Pilot 008, Pilot 010, and Pilot 011 reports. The reports identify formula-level JSON/CSV records and integrity manifests in their respective experiment packages. Those underlying artifacts should accompany a future public release after a file-by-file provenance and privacy review. This manuscript does not claim that all original source code, all historical Pilot 009 artifacts, or all original visual assets have been recovered.
 
-Status: controlled-review manuscript draft v0.2, prepared 19 December 2026. It has not been submitted to a journal, posted as a preprint, or publicly released. It contains no proprietary implementation details.
+Status: public research release v0.3, prepared 19 December 2026. The phrase “controlled-review manuscript draft v0.2” in the source DOCX is treated as a stale internal status note and is superseded by this explicit release designation. This is a preliminary preprint, not peer-reviewed and not accepted by a journal. It contains no proprietary implementation details.
 
 ## Acknowledgment of unresolved record
 
@@ -112,7 +112,7 @@ Li, Z., Chen, S., Wu, G., et al. (2025). Instance Assignment Coverage Feature fo
 
 ## Public release note
 
-This is a preliminary DW Labs research preprint, not a peer-reviewed article or journal acceptance. The public manuscript intentionally excludes proprietary implementation details. The underlying Pilot 008, Pilot 010, and Pilot 011 reports identify formula-level records and execution artifacts, but those files have not yet been deposited with this manuscript. Pilot 009's original executable, generator, and raw results remain unrecovered. The conflicting earlier summary figures for Pilot 010 remain unresolved; this manuscript uses the values in the recovered Pilot 010 report.
+This is the public DW Labs research preprint v0.3, not a peer-reviewed article or journal acceptance. The public manuscript intentionally excludes proprietary implementation details. The underlying Pilot 008, Pilot 010, and Pilot 011 reports identify formula-level records and execution artifacts, but those files have not yet been deposited with this manuscript. Pilot 009's original executable, generator, and raw results remain unrecovered. The conflicting earlier summary figures for Pilot 010 remain unresolved; this manuscript uses the values in the recovered Pilot 010 report.
 
 ---
 
