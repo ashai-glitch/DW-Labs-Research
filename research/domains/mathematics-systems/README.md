@@ -11,6 +11,9 @@ Geometry, topology, statistics, numerical methods, dynamical systems, and mathem
 - Network representations
 - Equation-driven visualizations
 
+## Cross-domain research
+- [DW-BIO-MATH-001 — Periodic Geometry and Double-Helix Structure](../biology/DW-BIO-MATH-001-periodic-geometry-double-helix.md) — applies sine/cosine parameterization to idealized helical geometry, with explicit separation between geometric description and biological explanation.
+
 ## Evidence and validation
 Preserve definitions, derivations, assumptions, numerical precision, code or calculation method, and reproducible test cases.
 
