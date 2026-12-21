@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research preprint, please cite it using the metadata below. A DOI has not yet been issued."
+title: "Retained Information Reorganizes Search: A preliminary experimental study of relevance-gated memory in a DPLL-based solver"
+authors:
+  - family-names: Hart
+    given-names: Anthony Stephano
+    affiliation: DW Labs LLC
+version: "0.3"
+date-released: "2026-12-19"
+type: article
+repository-code: "https://github.com/ashai-glitch/DW-Labs-Research"
+abstract: >-
+  This preliminary computational study examines whether cross-instance
+  retained branch-ordering information and a simple agreement-based relevance
+  gate can reorganize search in a DPLL-style solver on synthetic planted-
+  satisfiable 3-SAT workloads. Results are conditional and do not establish
+  universal acceleration, production savings, a stable scaling law, or a
+  result about P versus NP.
