@@ -5,7 +5,7 @@
 **Edition:** Integrated working edition 0.1  
 **Study date:** 16 December 2026  
 **Source document:** `Hart_Integrated_Research_Study_v0.1.docx`  
-**Source SHA-256:** `1a64dab32c89869c5a75edec0f51439e97f98966b939a238d2e7716b0dd779`
+**Source SHA-256:** `1a64dab32c89869c5a75edec0f51439e97f98966b939a238d8d2e7716b0dd779`
 
 ## Abstract
 
