@@ -1,0 +1,23 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Retained Information Reorganizes Search: A preliminary experimental study of relevance-gated memory in a DPLL-based solver",
+  "creators": [
+    {
+      "name": "Hart, Anthony Stephano",
+      "affiliation": "DW Labs LLC"
+    }
+  ],
+  "description": "Preliminary computational study of cross-instance retained branch-ordering information and relevance-gated memory in a DPLL-style solver on synthetic planted-satisfiable 3-SAT workloads. This work is not peer-reviewed. It does not establish universal acceleration, production savings, a stable scaling law, or a result about P versus NP. Pilot 009's original executable, exact generator, and raw results remain unrecovered; the manuscript uses the recovered Pilot 008, Pilot 010, and Pilot 011 records and states its limitations.",
+  "version": "0.3",
+  "publication_date": "2026-12-19",
+  "keywords": [
+    "SAT solving",
+    "DPLL",
+    "retained information",
+    "branch ordering",
+    "relevance gating",
+    "search heuristics",
+    "DW Labs"
+  ]
+}
