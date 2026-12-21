@@ -11,7 +11,8 @@ Geometry, topology, statistics, numerical methods, dynamical systems, and mathem
 - Network representations
 - Equation-driven visualizations
 
-## Cross-domain research
+## Unified mathematical research
+- [DW-PHI-CIRCLE-001 — Unified Periodic Geometry, Fibonacci Growth, and Helical Structure](DW-PHI-CIRCLE-001-unified-periodic-growth-model.md) — connects Euler/circular closure, Fibonacci recursion, the PHI eigenvalue, candidate PHI scaling, and paired helical geometry. Explicitly separates identities, model choices, and hypotheses.
 - [DW-BIO-MATH-001 — Periodic Geometry and Double-Helix Structure](../biology/DW-BIO-MATH-001-periodic-geometry-double-helix.md) — applies sine/cosine parameterization to idealized helical geometry, with explicit separation between geometric description and biological explanation.
 
 ## Evidence and validation
