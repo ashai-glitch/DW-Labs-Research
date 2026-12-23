@@ -1,0 +1,39 @@
+name: SAT scaling correctness and smoke benchmark
+
+on:
+  pull_request:
+    paths:
+      - "research/experiments/421/**"
+      - ".github/workflows/sat-scale.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  correctness-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6.1.0
+        with:
+          # Check out the PR head directly. The synthetic pull/3/merge ref
+          # was unavailable to the runner for the previous attempt.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exhaustive small-CNF controls
+        working-directory: research/experiments/421
+        run: python -m unittest -v test_dw_rne_sat_scale_001.py
+      - name: Run small reproducible scaling smoke test
+        working-directory: research/experiments/421
+        run: |
+          python dw_rne_sat_scale_001.py \
+            --sizes 20 30 \
+            --instances 2 \
+            --families planted_satisfiable forced_unsat \
+            --output /tmp/sat_scale_smoke.csv
+          test "$(($(wc -l < /tmp/sat_scale_smoke.csv)))" -eq 17
