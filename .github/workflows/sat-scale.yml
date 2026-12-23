@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6.1.0
         with:
           # Check out the PR head directly. The synthetic pull/3/merge ref
           # was unavailable to the runner for the previous attempt.
