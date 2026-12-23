@@ -1,0 +1,7 @@
+# SHA-256 manifest — DW-RNE-3SAT-001 v1.0-draft
+# Hashes cover exact UTF-8/LF file bytes in this branch.
+# This manifest does not include itself; its own digest is recorded separately.
+
+bbc413ba3b76d3dd515b0f8e39d753e1b9975915db404fe8c5f8b13b8296c139  historical/DW-RNE-3SAT-001_snapshot_2026-12-20.md  (1657 bytes)
+e62f4cc4f8bdab44b7dd1037380dae34c052827a388fe6cced3dbb9cdacf2ae1  research/rne-3sat/DW-RNE-3SAT-001_PROTOCOL_v1.0-draft.md  (10609 bytes)
+e53e3d9d91cb19b8df4413cd368f72fefc0c5036504320aa5737d57330bfa95c  research/rne-3sat/REPRODUCIBILITY_REGISTER_v1.0-draft.md  (4086 bytes)
