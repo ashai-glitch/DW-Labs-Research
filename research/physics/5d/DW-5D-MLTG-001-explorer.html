@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DW Labs | 5D Mass–Light–Time–Gravity Explorer</title>
+<style>
+:root{color-scheme:dark;--bg:#080d17;--panel:#101a2a;--line:#26364d;--ink:#e9f1ff;--muted:#9aabc2;--cyan:#69d9ef;--gold:#f6c76b;--violet:#b9a0ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3150 0,transparent 55%),var(--bg);color:var(--ink);font:15px/1.45 system-ui, sans-serif}
+header{padding:22px clamp(16px,4vw,42px) 14px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--cyan);letter-spacing:.16em;font-size:11px;font-weight:700}h1{font-size:clamp(23px,4vw,36px);line-height:1.1;margin:8px 0}header p{color:var(--muted);max-width:850px;margin:8px 0 0}
+main{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px;padding:16px clamp(12px,3vw,32px)}.panel{background:linear-gradient(160deg,#142238,#0d1625);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.controls h2,.viz h2{font-size:15px;margin:0 0 14px}.control{margin:13px 0}.control label{display:flex;justify-content:space-between;gap:12px;color:#d7e4f7;font-size:13px}.control output{color:var(--gold);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--cyan);margin-top:7px}select,button{background:#1a2b42;color:var(--ink);border:1px solid #3b526f;border-radius:8px;padding:9px 11px;font:inherit}button{cursor:pointer}button.primary{background:#124457;border-color:#287c91}button:hover{filter:brightness(1.18)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.note{color:var(--muted);font-size:12px;margin-top:13px}.status{font-size:12px;color:var(--cyan);margin-top:12px}.right{display:grid;gap:16px}.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.chartbox{min-width:0}.chartbox canvas{display:block;width:100%;height:310px;background:linear-gradient(180deg,#091321,#0b1422);border:1px solid var(--line);border-radius:10px}.chartbox.small canvas{height:230px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.metric{background:#0a1422;border:1px solid var(--line);border-radius:9px;padding:10px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:18px;font-variant-numeric:tabular-nums}.equation{font-family:ui-monospace,monospace;background:#0a1422;border:1px solid var(--line);padding:12px;border-radius:9px;color:#d8e6fa;overflow-wrap:anywhere;font-size:12px}.warning{border-left:3px solid var(--gold);padding:9px 12px;background:#241e13;color:#f4dfb4;font-size:12px;border-radius:5px}
+@media(max-width:850px){main{grid-template-columns:1fr}.charts{grid-template-columns:1fr}.chartbox canvas{height:270px}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header><div class="eyebrow">DW LABS RESEARCH • INTERACTIVE PILOT 001</div><h1>5D Mass–Light–Time–Gravity Explorer</h1><p>Explore a deliberately simplified, dimensionless toy model with four familiar coordinates plus a proposed fifth spatial coordinate <b>w</b>. Change parameters and rerun the trajectory; compare the 5D track with its 4D control.</p></header>
+<main>
+<aside class="panel controls"><h2>Model controls</h2>
+<div class="control"><label for="mass">Source mass strength <output id="massVal"></output></label><input id="mass" type="range" min="0" max="4" step=".05" value="1.2"></div>
+<div class="control"><label for="impact">Ray impact parameter <output id="impactVal"></output></label><input id="impact" type="range" min=".4" max="4" step=".05" value="1.8"></div>
+<div class="control"><label for="w0">Initial fifth-coordinate w₀ <output id="w0Val"></output></label><input id="w0" type="range" min="-2" max="2" step=".05" value=".7"></div>
+<div class="control"><label for="wv">Initial fifth-direction velocity <output id="wvVal"></output></label><input id="wv" type="range" min="-1.5" max="1.5" step=".05" value=".25"></div>
+<div class="control"><label for="coupling">Extra-dimension coupling β <output id="couplingVal"></output></label><input id="coupling" type="range" min="0" max="2" step=".05" value=".55"></div>
+<div class="control"><label for="omega">w restoring frequency ω <output id="omegaVal"></output></label><input id="omega" type="range" min="0" max="2" step=".05" value=".7"></div>
+<div class="control"><label for="mode">Comparison mode</label><select id="mode"><option value="5d">5D model + 4D control</option><option value="4d">4D limit (w fixed at zero)</option></select></div>
+<div class="actions"><button class="primary" id="run">Run model</button><button id="reset">Reset</button><button id="export">Export data CSV</button></div>
+<div class="status" id="status">Ready • dimensionless toy model</div>
+<div class="note">Units are normalized, not SI. “Mass strength”, β and ω are model parameters, not measured constants. The 4D control disables fifth-coordinate dynamics.</div>
+</aside>
+<section class="right">
+<div class="panel viz"><h2>Trajectory projection</h2><div class="chartbox"><canvas id="space" width="1000" height="560"></canvas></div><div class="legend"><span><i class="dot" style="background:#69d9ef"></i>5D projected light path</span><span><i class="dot" style="background:#f6c76b"></i>4D control</span><span><i class="dot" style="background:#ff7e8a"></i>mass source</span></div></div>
+<div class="charts">
+<div class="panel chartbox small"><h2>Fifth coordinate w vs path parameter</h2><canvas id="wplot" width="700" height="420"></canvas></div>
+<div class="panel chartbox small"><h2>Coordinate time t vs path parameter</h2><canvas id="tplot" width="700" height="420"></canvas></div>
+</div>
+<div class="panel"><h2>Numerical readout</h2><div class="metrics">
+<div class="metric"><small>Final w</small><strong id="mw">—</strong></div><div class="metric"><small>Max |w|</small><strong id="mmax">—</strong></div><div class="metric"><small>Final coordinate time</small><strong id="mt">—</strong></div><div class="metric"><small>Peak transverse deflection</small><strong id="md">—</strong></div></div>
+<div class="equation" style="margin-top:12px">Toy equations: x′=1; y″=−M y/(x²+y²+a²)^(3/2); w″=−ω²w−β M w/(x²+y²+a²)^(3/2); t′=√(1+y′²+w′²). 4D control: w=w′=0.</div>
+<p class="note">Here ′ means derivative with respect to the numerical path parameter. This is an illustrative coupled trajectory system, not a derivation from the 5D Einstein field equations and not a validated model of photons or gravity. The plotted “light path” is a model label only.</p>
+<div class="warning">Interpretation boundary: a visually interesting trajectory is not evidence for an extra dimension. A physics-grade model would need a declared 5D metric, units, field equations, boundary conditions, numerical validation and comparison with established 4D results.</div>
+</div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id), ids=['mass','impact','w0','wv','coupling','omega'];
+function vals(){let v={};ids.forEach(k=>v[k]=+$(k).value);return v}
+function labels(){ids.forEach(k=>$(k+'Val').textContent=(+$(k).value).toFixed(2))}
+ids.forEach(k=>$(k).addEventListener('input',labels));labels();
+function integrate(p,withW=true){const N=900,ds=.018,a=.35;let x=-8,y=p.impact,yp=0,w=withW?p.w0:0,wp=withW?p.wv:0,t=0,arr=[];
+for(let i=0;i<=N;i++){let r2=x*x+y*y+a*a,den=Math.pow(r2,1.5),acc=-p.mass*y/den,wacc=withW?-(p.omega*p.omega*w)-p.coupling*p.mass*w/den:0;
+arr.push({x,y,w,t,yp,wp}); if(i===N)break;
+let k1y=yp,k1v=acc,k1w=wp,k1q=wacc;
+let ym=y+k1y*ds/2, ypm=yp+k1v*ds/2, wm=w+k1w*ds/2,wpm=wp+k1q*ds/2,xm=x+ds/2,r=(xm*xm+ym*ym+a*a),d=Math.pow(r,1.5);
+let k2y=ypm,k2v=-p.mass*ym/d,k2w=wpm,k2q=withW?-(p.omega*p.omega*wm)-p.coupling*p.mass*wm/d:0;
+ym=y+k2y*ds/2;ypm=yp+k2v*ds/2;wm=w+k2w*ds/2;wpm=wp+k2q*ds/2;
+r=xm*xm+ym*ym+a*a;d=Math.pow(r,1.5);let k3y=ypm,k3v=-p.mass*ym/d,k3w=wpm,k3q=withW?-(p.omega*p.omega*wm)-p.coupling*p.mass*wm/d:0;
+let xe=x+ds,ye=y+k3y*ds,yve=yp+k3v*ds,we=w+k3w*ds,wve=wp+k3q*ds;r=xe*xe+ye*ye+a*a;d=Math.pow(r,1.5);
+let k4y=yve,k4v=-p.mass*ye/d,k4w=wve,k4q=withW?-(p.omega*p.omega*we)-p.coupling*p.mass*we/d:0;
+y+=ds*(k1y+2*k2y+2*k3y+k4y)/6;yp+=ds*(k1v+2*k2v+2*k3v+k4v)/6;w+=ds*(k1w+2*k2w+2*k3w+k4w)/6;wp+=ds*(k1q+2*k2q+2*k3q+k4q)/6;x+=ds;t+=ds*Math.sqrt(1+yp*yp+wp*wp);
+}return arr}
+function setup(c){let ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#26364d';ctx.lineWidth=1;for(let i=1;i<10;i++){ctx.beginPath();ctx.moveTo(i*c.width/10,0);ctx.lineTo(i*c.width/10,c.height);ctx.stroke()}for(let i=1;i<7;i++){ctx.beginPath();ctx.moveTo(0,i*c.height/7);ctx.lineTo(c.width,i*c.height/7);ctx.stroke()}return ctx}
+function path(ctx,a,color,project){ctx.beginPath();a.forEach((q,i)=>{let [X,Y]=project(q);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke()}
+function render(){const p=vals(),five=integrate(p,$('mode').value==='5d'),four=integrate(p,false),c=$('space'),ctx=setup(c),proj=q=>[c.width/2+q.x*48+q.y*18,c.height*.68-q.y*44-q.w*52];path(ctx,four,'#f6c76b',q=>[c.width/2+q.x*48+q.y*18,c.height*.68-q.y*44]);if($('mode').value==='5d')path(ctx,five,'#69d9ef',proj);ctx.fillStyle='#ff7e8a';ctx.beginPath();ctx.arc(c.width/2,c.height*.68,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9aabc2';ctx.font='16px system-ui';ctx.fillText('source (origin)',c.width/2+15,c.height*.68+5);
+plot('wplot',five,q=>q.w,'#b9a0ff','w');plot('tplot',five,q=>q.t,'#69d9ef','t');let maxw=Math.max(...five.map(q=>Math.abs(q.w))),def=Math.max(...five.map(q=>Math.abs(q.y-p.impact)));$('mw').textContent=five.at(-1).w.toFixed(4);$('mmax').textContent=maxw.toFixed(4);$('mt').textContent=five.at(-1).t.toFixed(3);$('md').textContent=def.toFixed(4);$('status').textContent='Computed '+five.length+' samples • RK4 integration • Δs = 0.018';window.lastRun={parameters:p,mode:$('mode').value,trajectory:five,control4D:four};}
+function plot(id,a,get,color,label){let c=$(id),ctx=setup(c),v=a.map(get),lo=Math.min(...v),hi=Math.max(...v);if(hi-lo<1e-9){hi=lo+1}ctx.beginPath();v.forEach((z,i)=>{let X=30+i*(c.width-60)/(v.length-1),Y=c.height-28-(z-lo)/(hi-lo)*(c.height-58);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#9aabc2';ctx.font='14px system-ui';ctx.fillText(label+'  '+hi.toFixed(3),12,20);ctx.fillText(lo.toFixed(3),12,c.height-8)}
+$('run').onclick=render;$('reset').onclick=()=>{let d={mass:1.2,impact:1.8,w0:.7,wv:.25,coupling:.55,omega:.7};ids.forEach(k=>$(k).value=d[k]);$('mode').value='5d';labels();render()};
+$('export').onclick=()=>{if(!window.lastRun)render();let r=window.lastRun,rows=['s,x,y,w,t,y_velocity,w_velocity'];r.trajectory.forEach((q,i)=>rows.push([i*.018,q.x,q.y,q.w,q.t,q.yp,q.wp].join(',')));let blob=new Blob([rows.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DW-5D-MLTG-001-trajectory.csv';a.click();URL.revokeObjectURL(a.href)};
+render();
+</script></body></html>

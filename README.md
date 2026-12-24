@@ -16,6 +16,8 @@ This repository preserves the research architecture, domain workspaces, visualiz
 
 ## Start here
 
+- [Unified research atlas and verification gates](research/RESEARCH-ATLAS.md) — connected workstreams, evidence categories, and proof-audit requirements.
+
 - [Multidisciplinary research architecture](research/architecture/DW-LABS-MULTIDISCIPLINARY-RESEARCH-ARCHITECTURE.md)
 - [Operational governance and AI safety architecture](research/governance/DW-SRG-001-shared-responsibility-governance-architecture.md)
 - [Architecture visual and rendering guide](research/architecture/README.md)
